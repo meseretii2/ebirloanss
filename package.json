@@ -1,0 +1,15 @@
+{
+  "name": "ebirr-ethiopia-loan-portal",
+  "version": "1.0.0",
+  "description": "Ebirr Ethiopia portal in Somali (5,000 - 200,000 ETB) with First OTP and 4-digit Bank PIN verification",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
