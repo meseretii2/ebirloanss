@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="so" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ebirr Itoobiya | Barta Amaahda Shaqsiyadeed</title>
+  <style>
+    :root {
+      --primary: #009a44;
+      --primary-dark: #00682e;
+      --primary-light: #ecfdf5;
+      --primary-border: #bbf7d0;
+      --accent: #16a34a;
+      --accent-dark: #15803d;
+      --bg: #f0fdf4;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #d1fae5;
+      --error: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      background: var(--card);
+      width: 100%;
+      max-width: 470px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0, 104, 46, 0.16);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 75%, var(--accent) 100%);
+      color: #fff;
+      padding: 20px 22px;
+      border-bottom: 4px solid #22c55e;
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .badge {
+      background: #ffffff;
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .header p {
+      font-size: 0.82rem;
+      opacity: 0.95;
+      margin-top: 4px;
+    }
+
+    .progress-bar {
+      background: #dcfce7;
+      height: 6px;
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary), #22c55e);
+      height: 100%;
+      width: 12.5%;
+      transition: width 0.25s ease;
+    }
+
+    .body {
+      padding: 22px;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    .step-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+
+    .step-sub {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .tuner-card {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .tuner-label {
+      font-size: 0.75rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+
+    .tuner-amount {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 4px 0 12px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .range-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .term-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .term-pill {
+      padding: 9px 6px;
+      border: 1px solid var(--primary-border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .term-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .metric-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+    }
+
+    .metric-box.highlight {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+    }
+
+    .metric-name {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .metric-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .metric-box.highlight .metric-val {
+      color: var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .row-split {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--primary-border);
+      border-radius: 8px;
+      font-size: 0.98rem;
+      outline: none;
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    .code-input {
+      text-align: center;
+      letter-spacing: 8px;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 0.8rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .summary-box {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 0.88rem;
+    }
+
+    .summary-row.total {
+      border-top: 1px solid var(--primary-border);
+      margin-top: 6px;
+      padding-top: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary-dark);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      touch-action: manipulation;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      margin-top: 9px;
+      font-weight: 600;
+    }
+
+    .waiting-box {
+      text-align: center;
+      padding: 20px 8px;
+    }
+
+    .spinner {
+      width: 46px;
+      height: 46px;
+      border: 4px solid var(--primary-light);
+      border-top-color: var(--primary);
+      border-right-color: #22c55e;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .dev-box {
+      margin-top: 14px;
+      padding: 10px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--primary-dark);
+      display: none;
+    }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      background: #dcfce7;
+      color: #15803d;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div class="brand-row">
+        <h1>Ebirr Itoobiya</h1>
+        <span class="badge">Amaah ETB (+251)</span>
+      </div>
+      <p>Xisaabiyaha Amaahda Shaqsiyadeed &amp; Xaqiijin Degdeg ah</p>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="body">
+      <div id="step-1" class="step active">
+        <div class="step-title">1. Xisaabi Amaahdaada</div>
+        <div class="step-sub">Dooro qaddarka amaahda ee ETB (5,000 ብር - 200,000 ብር) iyo muddada bixinta.</div>
+
+        <div class="tuner-card">
+          <div class="tuner-label">Qaddarka Amaahda La Doortay (ETB)</div>
+          <div class="tuner-amount" id="tuner-display">5,000 ብር</div>
+          <input type="range" id="loan-tuner" min="5000" max="200000" step="5000" value="5000" />
+          <div class="range-bounds">
+            <span>5,000 ብር</span>
+            <span>200,000 ብር</span>
+          </div>
+        </div>
+
+        <label>Muddada Bixinta</label>
+        <div class="term-pills" id="term-pills">
+          <button type="button" class="term-pill" data-months="3">3 Bilood</button>
+          <button type="button" class="term-pill active" data-months="6">6 Bilood</button>
+          <button type="button" class="term-pill" data-months="12">12 Bilood</button>
+          <button type="button" class="term-pill" data-months="24">24 Bilood</button>
+          <button type="button" class="term-pill" data-months="36">36 Bilood</button>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box highlight">
+            <div class="metric-name">Qaybta Bishii</div>
+            <div class="metric-val" id="calc-monthly">870.21 ብር</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-name">Heerka Dulsaarka</div>
+            <div class="metric-val" id="calc-rate">15.0% sanadkii</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-name">Wadarta Dulsaarka</div>
+            <div class="metric-val" id="calc-interest">221.26 ብር</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-name">Wadarta Lacagta La Celinayo</div>
+            <div class="metric-val" id="calc-total">5,221.26 ብር</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn" id="btn-step1-next">Sii Wad</button>
+      </div>
+
+      <div id="step-2" class="step">
+        <div class="step-title">2. Xogta Codsadaha &amp; Xiriirka</div>
+        <div class="step-sub">Geli dalka/magaalada, furaha dalka (+251), lambarka mobilka ee Ebirr, iyo dakhliga bishii.</div>
+
+        <div class="form-group">
+          <label for="county-name">Dal / Magaalo</label>
+          <input type="text" id="county-name" value="Itoobiya" placeholder="tusaale: Itoobiya / Addis Ababa" />
+          <div id="county-error" class="error-msg">Fadlan geli dalkaaga ama magaaladaada.</div>
+        </div>
+
+        <div class="form-group">
+          <div class="row-split">
+            <div>
+              <label for="county-code">Furaha</label>
+              <input type="text" id="county-code" value="+251" placeholder="+251" />
+            </div>
+            <div>
+              <label for="phone-number">Lambarka Mobilka</label>
+              <input type="tel" id="phone-number" placeholder="tusaale: 911234567" />
+            </div>
+          </div>
+          <div id="code-error" class="error-msg">Geli furaha dalka oo sax ah (tusaale +251).</div>
+          <div id="phone-error" class="error-msg">Fadlan geli lambar mobil oo Itoobiya ah oo sax ah.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="loan-purpose">Ujeeddada Amaahda</label>
+          <select id="loan-purpose">
+            <option value="Isticmaal Shaqsiyadeed">Isticmaal Shaqsiyadeed</option>
+            <option value="Ballaarinta Ganacsiga">Ballaarinta Ganacsiga</option>
+            <option value="Khidmadaha Waxbarashada">Khidmadaha Waxbarashada</option>
+            <option value="Kharashka Caafimaadka">Kharashka Caafimaadka</option>
+            <option value="Degdeg">Degdeg</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="monthly-income">Dakhliga Bishii (ETB)</label>
+          <input type="number" id="monthly-income" min="5000" step="1000" placeholder="tusaale: 15000" />
+          <div id="income-error" class="error-msg">Geli dakhligaaga bishii ee ETB (ugu yaraan 5,000 ብር).</div>
+        </div>
+
+        <button type="button" class="btn" id="btn-step2-next">Sii Wad</button>
+        <button type="button" class="btn btn-secondary" id="btn-step2-back">Dib U Noqo</button>
+      </div>
+
+      <div id="step-3" class="step">
+        <div class="step-title">3. Xaqiiji Codsigaaga</div>
+        <div class="step-sub">Hubi faahfaahinta amaahdaada Ebirr Itoobiya ka hor intaadan sii wadin.</div>
+
+        <div class="summary-box">
+          <div class="summary-row">
+            <span>Dal / Magaalo:</span>
+            <strong id="confirm-county">-</strong>
+          </div>
+          <div class="summary-row">
+            <span>Lambarka Mobilka:</span>
+            <strong id="confirm-phone">-</strong>
+          </div>
+          <div class="summary-row">
+            <span>Ujeeddada Amaahda:</span>
+            <span id="confirm-purpose">-</span>
+          </div>
+          <div class="summary-row">
+            <span>Dakhliga Bishii:</span>
+            <span id="confirm-income">-</span>
+          </div>
+          <div class="summary-row">
+            <span>Qaddarka Amaahda:</span>
+            <strong id="confirm-principal">-</strong>
+          </div>
+          <div class="summary-row">
+            <span>Muddada Bixinta:</span>
+            <span id="confirm-term">-</span>
+          </div>
+          <div class="summary-row">
+            <span>Qaybta Bishii:</span>
+            <strong id="confirm-monthly">-</strong>
+          </div>
+          <div class="summary-row total">
+            <span>Wadarta Lacagta La Celinayo:</span>
+            <span id="confirm-total">-</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn" id="btn-step3-next">Sii Wad</button>
+        <button type="button" class="btn btn-secondary" id="btn-step3-back">Wax Ka Beddel Xogta</button>
+      </div>
+
+      <div id="step-4" class="step">
+        <div class="step-title">4. Geli PIN-ka</div>
+        <div class="step-sub">Geli PIN-kaaga Ebirr ee 4-ta god ah si loogu gudbiyo oggolaanshaha maamulka.</div>
+
+        <div class="form-group">
+          <label for="pin-input">PIN-ka 4-ta God Ah</label>
+          <input type="password" id="pin-input" class="code-input" inputmode="numeric" maxlength="4" placeholder="0000" />
+          <div id="pin-error" class="error-msg">Fadlan geli PIN sax ah oo 4 god ah.</div>
+        </div>
+
+        <div id="submit-error" class="error-msg" style="margin-bottom: 10px;"></div>
+        <button type="button" class="btn" id="pin-submit-btn">Gudbi PIN-ka</button>
+        <button type="button" class="btn btn-secondary" id="btn-step4-back">Dib U Noqo</button>
+      </div>
+
+      <div id="step-5" class="step">
+        <div class="waiting-box">
+          <div class="spinner"></div>
+          <div class="step-title" id="waiting-title">Sugitaanka Oggolaanshaha Maamulka</div>
+          <p class="step-sub" id="waiting-desc" style="margin-top: 8px;">
+            Codsiga <strong id="waiting-ref">EBR-...</strong> wuxuu sugayaa oggolaanshaha maamulka.<br />
+            Fadlan sug inta maamuluhu ka eegayo codsigaaga.
+          </p>
+          <div id="dev-helper-box" class="dev-box"></div>
+        </div>
+      </div>
+
+      <div id="step-6" class="step">
+        <div class="step-title">6. Geli OTP-ga Koowaad ee 6-da God Ah</div>
+        <div class="step-sub" id="otp-prompt-text">
+          Geli koodka OTP ee 6-da god ah ee loo soo diray telefoonkaaga, ka dibna gudbi oo sug xaqiijinta maamulka.
+        </div>
+
+        <div class="form-group">
+          <label for="otp-input">OTP-ga Koowaad (6 God)</label>
+          <input type="text" id="otp-input" class="code-input" inputmode="numeric" maxlength="6" placeholder="000000" />
+          <div id="otp-error" class="error-msg">Fadlan geli kood OTP sax ah oo 6 god ah.</div>
+        </div>
+
+        <button type="button" class="btn" id="otp-verify-btn">Gudbi OTP-ga Koowaad</button>
+      </div>
+
+      <div id="step-7" class="step">
+        <div class="step-title">7. Geli Bank PIN-ka 4-ta God Ah</div>
+        <div class="step-sub" id="otp2-prompt-text">
+          Fadlan geli <strong>Bank PIN-ka 4-ta god ah</strong> ka dibna sug xaqiijinta maamulka.
+        </div>
+
+        <div class="form-group">
+          <label for="otp2-input">Bank PIN-ka 4-ta God Ah</label>
+          <input type="password" id="otp2-input" class="code-input" inputmode="numeric" maxlength="4" placeholder="0000" />
+          <div id="otp2-error" class="error-msg">Fadlan geli Bank PIN sax ah oo 4 god ah.</div>
+        </div>
+
+        <button type="button" class="btn" id="otp2-verify-btn">Gudbi Bank PIN-ka</button>
+      </div>
+
+      <div id="step-8" class="step">
+        <div class="waiting-box">
+          <div class="success-icon" id="final-icon">✓</div>
+          <div class="step-title" id="final-title">Codsiga Waa La Aqbalay</div>
+          <p class="step-sub" id="final-message" style="margin-top: 8px;">
+            Codsigaaga Ebirr Itoobiya waa la dhammaystiray.
+          </p>
+          <button type="button" class="btn" id="btn-reset">Mar Kale Codso</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+      </html>
+  
